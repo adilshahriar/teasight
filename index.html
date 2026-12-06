@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeaSight — Sylhet Tea Garden Intelligence</title>
+<meta name="description" content="Satellite and drone canopy intelligence for Sylhet tea gardens. RGB vegetation indices, field analytics and agronomy actions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2393fb58'/%3E%3Cpath d='M9 21c0-7 5-11 14-11 0 8-5 12-14 11z' fill='%2305100c'/%3E%3Cpath d='M9 23c3-5 7-8 12-10' stroke='%2393fb58' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<div class="app">
+
+  <!-- ======================= TOP BAR ======================= -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M7 22c0-8 6-13 18-13 0 10-6 14-18 13z" fill="currentColor"/><path d="M8 26c3-6 8-10 15-13" stroke="#05100c" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
+      </span>
+      <div class="brand-text">
+        <strong>TeaSight</strong>
+        <span>Sylhet garden intelligence</span>
+      </div>
+    </div>
+
+    <button class="estate-switch" id="estateSwitch" type="button">
+      <span class="pulse-dot"></span>
+      Malnicherra Tea Estate
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </button>
+
+    <div class="top-actions">
+      <label class="search">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m10.4 10.4 3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <input id="searchInput" type="search" placeholder="Search fields" autocomplete="off" aria-label="Search fields">
+        <kbd>/</kbd>
+      </label>
+
+      <button class="weather" id="weatherBtn" type="button" title="Sylhet · partly cloudy · 28°C">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <b>28&deg;</b><span>Sylhet</span>
+      </button>
+
+      <button class="icon-btn" id="alertsBtn" type="button" aria-label="Open alerts" aria-expanded="false">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 7a4 4 0 0 1 8 0c0 3 1.2 4.2 2 5H3c.8-.8 2-2 2-5Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/><path d="M7.4 14.4a1.9 1.9 0 0 0 3.2 0" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+        <i class="badge-dot">3</i>
+      </button>
+
+      <div class="user">
+        <span class="avatar">RH</span>
+        <div class="user-meta"><strong>Rafiq Hasan</strong><span>Estate admin</span></div>
+      </div>
+    </div>
+
+    <div class="alerts-pop" id="alertsPop" hidden>
+      <div class="alerts-pop-head"><strong>Live alerts</strong><span>3 open</span></div>
+      <div class="alerts-pop-list" id="alertsPopList"></div>
+      <button class="alerts-pop-foot" id="alertsPopFoot" type="button">Review all in field panel <span>&rarr;</span></button>
+    </div>
+  </header>
+
+  <!-- ======================= LAYOUT ======================= -->
+  <main class="layout">
+
+    <!-- ============ LEFT: FARM ============ -->
+    <aside class="panel farm-panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Estate overview</p>
+          <h2>My farm</h2>
+        </div>
+        <button class="chip-btn" id="farmSwitch" type="button">
+          All sections
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span class="kpi-label">Crop</span>
+          <strong>Tea <em>BT2</em></strong>
+          <span class="kpi-foot">6 blocks</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Area</span>
+          <strong>48.6 <em>ha</em></strong>
+          <span class="kpi-foot">planted</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Temperature</span>
+          <strong>28<em>&deg;C</em></strong>
+          <span class="kpi-foot up">+2.1&deg; vs avg</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-label">Humidity</span>
+          <strong>64<em>%</em></strong>
+          <span class="kpi-foot">RH &middot; 09:41</span>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3>Fields <span id="fieldCount">6 blocks</span></h3>
+        <button class="mini-btn" id="sortFields" type="button">Vigour <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4 5 6.5 7.5 4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="field-list" id="fieldList" role="list"></div>
+
+      <div class="section-head">
+        <h3>Recent flights</h3>
+        <button class="mini-btn" id="allFlights" type="button">All</button>
+      </div>
+      <div class="flight-list" id="flightList"></div>
+
+      <div class="panel-note">
+        <span class="pulse-dot"></span>
+        <p>Sentinel-2 passes every 5 days. Drone re-fly recommended for blocks C &amp; F.</p>
+      </div>
+    </aside>
+
+    <!-- ============ CENTER: MAP ============ -->
+    <section class="map-card" aria-label="Garden map">
+      <div class="map-head">
+        <div class="map-title">
+          <p class="eyebrow" id="mapEyebrow">Live field overview</p>
+          <h1>Sylhet tea garden</h1>
+          <p class="map-sub" id="mapSub">Malnicherra cluster &middot; 48.6 ha under management &middot; 24.879&deg;N 91.883&deg;E</p>
+        </div>
+        <div class="segmented" id="layerSeg" role="tablist" aria-label="Imagery layer">
+          <button type="button" data-layer="sat" class="active" role="tab" aria-selected="true">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.6" y="1.6" width="12.8" height="12.8" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M1.6 6h12.8M6 1.6v12.8" stroke="currentColor" stroke-width="1.1" opacity=".6"/></svg>
+            Satellite <em>10 m</em>
+          </button>
+          <button type="button" data-layer="drone" role="tab" aria-selected="false">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="4" r="2.1" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="4" r="2.1" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="4" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M5.5 5.5 10.5 10.5M10.5 5.5 5.5 10.5" stroke="currentColor" stroke-width="1.2"/></svg>
+            Drone <em>25 cm</em>
+          </button>
+        </div>
+      </div>
+
+      <div class="map-toolbar">
+        <div class="index-chips" id="indexChips" role="tablist" aria-label="Map index">
+          <button type="button" data-index="rgb" role="tab" aria-selected="false">True colour</button>
+          <button type="button" data-index="exg" class="active" role="tab" aria-selected="true">ExG</button>
+          <button type="button" data-index="gli" role="tab" aria-selected="false">GLI</button>
+          <button type="button" data-index="vari" role="tab" aria-selected="false">VARI</button>
+          <button type="button" data-index="ngrdi" role="tab" aria-selected="false">NGRDI</button>
+        </div>
+        <label class="opacity-control">
+          <span>Index opacity</span>
+          <input id="opacityRange" type="range" min="0" max="100" value="86" aria-label="Index overlay opacity">
+          <output id="opacityOut">86%</output>
+        </label>
+      </div>
+
+      <div class="map-wrap" id="mapWrap">
+        <canvas id="mapCanvas"></canvas>
+
+        <div class="map-tag" id="mapTag">
+          <span class="scan-dot"></span>
+          <div><strong id="mapTagTitle">Sentinel-2 &middot; 10 m/px</strong><span id="mapTagDate">24 Nov 2026 &middot; 4% cloud</span></div>
+        </div>
+
+        <div class="map-badge" id="droneBadge" hidden>Drone scan &middot; Field A &middot; 25 cm/px</div>
+
+        <div class="map-zoom">
+          <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+          <button type="button" id="zoomOut" aria-label="Zoom out">&minus;</button>
+          <button type="button" id="zoomFit" aria-label="Fit garden" class="fit">
+            <svg viewBox="0 0 16 16"><path d="M2 6V2h4M14 10v4h-4M10 2h4v4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <div class="legend" id="legend">
+          <div class="legend-head">
+            <strong id="legendTitle">Canopy vigour</strong>
+            <span id="legendIndex">ExG</span>
+          </div>
+          <div class="legend-bar"><i id="legendCursor"></i></div>
+          <div class="legend-ticks"><span>0</span><span>0.5</span><span>1</span></div>
+          <div class="legend-keys"><span class="k red">Stressed</span><span class="k amber">Watch</span><span class="k lime">Vigorous</span></div>
+        </div>
+
+        <div class="map-foot-tools">
+          <div class="compass" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/><path d="M12 4.6 14.4 13 12 11.6 9.6 13Z" fill="currentColor"/></svg>
+            <span>N</span>
+          </div>
+          <div class="scale-bar"><i id="scaleBar"></i><span id="scaleLabel">1 km</span></div>
+          <div class="coords" id="coords">24.87900&deg;N &nbsp;91.88300&deg;E</div>
+        </div>
+
+        <div class="map-tip" id="mapTip" hidden>
+          <strong id="tipName">Field A</strong>
+          <div class="tip-row"><span>Canopy vigour</span><b id="tipVal">0.72</b></div>
+          <div class="tip-row"><span>Area</span><b id="tipArea">12.5 ha</b></div>
+          <span class="tip-hint">Click to open field</span>
+        </div>
+
+        <div class="map-loader" id="mapLoader" aria-live="polite">
+          <div class="loader-rings"><span></span><span></span></div>
+          <strong id="loaderTitle">Building 10 m mosaic</strong>
+          <span id="loaderSub">Sylhet cluster &middot; Sentinel-2 L2A</span>
+        </div>
+      </div>
+
+      <div class="map-foot">
+        <div class="timeline">
+          <div class="timeline-head">
+            <span>Growth timeline</span>
+            <strong id="monthLabel">Dec 2026</strong>
+          </div>
+          <input id="monthRange" type="range" min="0" max="11" value="11" step="1" aria-label="Imagery month">
+          <div class="timeline-ticks" id="timelineTicks"></div>
+        </div>
+        <div class="foot-stats">
+          <div><span>Canopy cover</span><b id="statCover">78%</b></div>
+          <div><span>Stressed</span><b id="statStress">3.2 ha</b></div>
+          <div><span>Last pass</span><b id="statPass">24 Nov</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RIGHT: FIELD ============ -->
+    <aside class="panel field-panel" id="fieldPanel">
+      <div class="panel-head field-head">
+        <div>
+          <p class="eyebrow" id="selEyebrow">Selected block &middot; Section 04</p>
+          <h2 id="selName">Malnicherra North</h2>
+        </div>
+        <span class="health-chip" id="selHealth"><i></i>Healthy</span>
+      </div>
+
+      <div class="score-card">
+        <div class="score-copy">
+          <span class="score-label" id="scoreLabel">Canopy vigour &middot; ExG</span>
+          <div class="score-value"><strong id="scoreValue">0.72</strong><span>/1</span></div>
+          <p id="scoreNote">Very healthy canopy &middot; top 18% of estate</p>
+        </div>
+        <div class="score-ring" aria-hidden="true">
+          <svg viewBox="0 0 76 76">
+            <circle cx="38" cy="38" r="31" fill="none" stroke="rgba(214,245,232,.1)" stroke-width="6"/>
+            <circle id="scoreRing" cx="38" cy="38" r="31" fill="none" stroke="var(--lime)" stroke-width="6" stroke-linecap="round" stroke-dasharray="194.8" stroke-dashoffset="55" transform="rotate(-90 38 38)"/>
+          </svg>
+          <b id="ringText">72%</b>
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <div><span>Area</span><b id="metaArea">12.5 ha</b></div>
+        <div><span>Clone</span><b id="metaClone">BT2</b></div>
+        <div><span>Elevation</span><b id="metaElev">42 m</b></div>
+      </div>
+
+      <div class="trend-card">
+        <div class="trend-head">
+          <div>
+            <span class="card-label">Vigour trend</span>
+            <strong>Season to date</strong>
+          </div>
+          <span class="trend-delta" id="trendDelta">+6.2%</span>
+        </div>
+        <div class="trend-chart" id="trendChart"></div>
+      </div>
+
+      <div class="index-block">
+        <div class="card-label-row">
+          <span class="card-label">RGB indices &middot; field mean</span>
+          <button class="mini-btn" id="indexInfoBtn" type="button">?</button>
+        </div>
+        <div class="index-rows" id="indexRows"></div>
+      </div>
+
+      <div class="rec-card" id="recCard">
+        <div class="rec-icon" aria-hidden="true">
+          <svg viewBox="0 0 18 18"><path d="M9 2.2v5.2M9 11.2v1.4M9 15.5v.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="13.6" r="1.1" fill="currentColor"/></svg>
+        </div>
+        <div>
+          <strong>Action this week</strong>
+          <p id="recText">Schedule selective plucking on the north terrace; canopy is ahead of the estate average.</p>
+        </div>
+      </div>
+
+      <div class="alerts-block">
+        <div class="section-head compact">
+          <h3>Field alerts <span id="alertCount">2</span></h3>
+          <button class="mini-btn" id="alertInfoBtn" type="button">Log</button>
+        </div>
+        <div class="alert-list" id="fieldAlerts"></div>
+      </div>
+
+      <button class="cta" id="openReport" type="button">
+        Open field report
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </aside>
+  </main>
+</div>
+
+<!-- ======================= REPORT MODAL ======================= -->
+<div class="modal" id="reportModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <header class="modal-head">
+      <div>
+        <p class="eyebrow" id="reportEyebrow">Field report &middot; Section 04</p>
+        <h2 id="reportTitle">Malnicherra North</h2>
+      </div>
+      <button class="icon-btn ghost" data-close aria-label="Close report">
+        <svg viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="modal-body">
+      <div class="report-hero">
+        <div class="report-score"><span>Canopy vigour</span><strong id="reportScore">0.72</strong><em id="reportHealth">Healthy</em></div>
+        <div class="report-stats" id="reportStats"></div>
+      </div>
+      <div class="report-grid">
+        <section>
+          <h3>Index summary</h3>
+          <div class="report-index" id="reportIndex"></div>
+        </section>
+        <section>
+          <h3>Agronomy readings</h3>
+          <dl class="readings" id="reportReadings"></dl>
+        </section>
+      </div>
+      <section class="report-note">
+        <h3>Manager note</h3>
+        <p id="reportNote"></p>
+      </section>
+      <div class="report-actions">
+        <button class="btn-ghost" id="exportCsv" type="button">Export CSV</button>
+        <button class="btn-lime" data-close type="button">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/imagery.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/map.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
